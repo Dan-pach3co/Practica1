@@ -1,0 +1,65 @@
+<div class="container p-4">
+
+  <!-- ========================================== -->
+  <!-- VISTA 1: LISTA DE USUARIOS (AGRUPADOS)     -->
+  <!-- ========================================== -->
+  @if (!usuarioSeleccionado) {
+    
+    <div class="row">
+      
+      <!-- Iteramos sobre 'usuarios' (que ya agrupaste en el .ts) -->
+      @for (item of usuarios; track item.userId) {
+        
+        <div class="col-sm-6 col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+              
+              <!-- ID del Usuario -->
+              <h5 class="card-title fw-bold">Usuario #{{ item.userId }}</h5>
+              
+              <!-- Cantidad de posts -->
+              <p class="card-text text-muted">
+                Tiene {{ item.posts.length }} publicaciones
+              </p>
+              
+              <!-- BOTÓN: Al hacer click, guardamos el usuario y cambiamos la vista -->
+              <button class="btn btn-primary" (click)="verPosts(item)">
+                Ver posts
+              </button>
+              
+            </div>
+          </div>
+        </div>
+
+      } @empty {
+        <!-- Mensaje si aún no cargan los datos -->
+        <div class="col-12 text-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="mt-2">Cargando usuarios...</p>
+        </div>
+      }
+
+    </div>
+
+  } 
+  
+  <!-- ========================================== -->
+  <!-- VISTA 2: DETALLE (TU COMPONENTE HIJO)      -->
+  <!-- ========================================== -->
+  @else {
+    
+    <!-- 
+      1. [userId] y [posts]: Le pasamos la info del usuario seleccionado.
+      2. (cerrar): Escuchamos el evento del hijo para volver a la lista.
+    -->
+    <app-post 
+      [userId]="usuarioSeleccionado!.userId"
+      [posts]="usuarioSeleccionado!.posts"
+      (cerrar)="volverALista()">
+    </app-post>
+
+  }
+
+</div>

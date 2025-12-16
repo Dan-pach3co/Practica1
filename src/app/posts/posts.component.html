@@ -1,0 +1,33 @@
+<div class="container">
+  
+  <!-- Encabezado con botón para volver -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary">Publicaciones del Usuario {{ userId }}</h2>
+    <button class="btn btn-outline-secondary" (click)="emitirCierre()">
+      ⬅ Volver
+    </button>
+  </div>
+
+  <div class="row">
+    <!-- Iteramos sobre los posts de este usuario específico -->
+    @for (item of posts; track item.id) {
+      <div class="col-md-6 mb-3"> <!-- 2 columnas en pantallas medianas -->
+        <div class="card h-100 shadow-sm border-primary">
+          <div class="card-header bg-transparent border-primary">
+            <small class="text-muted">Post #{{ item.id }}</small>
+          </div>
+          <div class="card-body">
+            <!-- Título del Post -->
+            <h5 class="card-title text-capitalize fw-bold">{{ item.title }}</h5>
+            <hr>
+            <!-- Cuerpo del Post -->
+            <p class="card-text">{{ item.body }}</p>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p>No hay publicaciones para mostrar.</p>
+    }
+  </div>
+
+</div>
